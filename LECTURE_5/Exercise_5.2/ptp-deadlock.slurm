@@ -11,7 +11,7 @@
 module load gcc openmpi
 mpicc -o ptp-deadlock ptp-deadlock.c
 
-for n in 1 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072; do
+for n in 1 2 4 8 16 32 64 128 256 512 1024 2048 4096 8192 16384 32768 65536 131072 ; do
     echo "Probando nentries = $n"
     timeout 10 mpirun -n 2 ./ptp-deadlock $n
     if [ $? -ne 0 ]; then
