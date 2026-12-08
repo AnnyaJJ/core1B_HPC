@@ -113,7 +113,7 @@ int main(int argc, char **argv) {
   }
   // write norms output
   FILE *fptr = fopen("serial.dat", "w");
-  fprintf(fptr, "#t\t\tnrmu\t\tnrmv\n");
+  fprintf(fptr, "#t\t\tnrmus\t\tnrmvs\n");
   for (int k = 0; k < (T / m); k++) {
     fprintf(fptr, "%02.5f\t%02.5f\t%02.5f\n", stats[k][0], stats[k][1],
             stats[k][2]);
