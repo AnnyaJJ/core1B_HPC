@@ -1,17 +1,19 @@
-//#include "params.h" // model & simulation parameters
+#include "params.h" // model & simulation parameters
 #include <math.h>   // needed for tanh, used in init function
 #include <mpi.h>    // needed for MPI functions
 #include <stdio.h>  // needed for printing
 #include <stdlib.h> // needed for malloc and free
 
-#include "params.h" // could clash with identifiers inside the MPI headers if they were defined first.
+int MG; // number of rows of the global grid
+int rows; // number of rows of the local grid for each MPI process
+int start; // Global index of the first row of the local grid for each MPI process
 
 void init(double *u, double *v) {
   int idx;
-  for (int i = 0; i < M; i++) {
+  for (int li = 0; li < rows; li++) { // Global row index
     for (int j = 0; j < N; j++) {
-      idx = i * N + j;
-      u[idx] = ulo + (uhi - ulo) * 0.5 * (1.0 + tanh((i - M / 2) / 16.0));
+      idx = li * N + j; // Local index within the local grid
+      u[idx] = ulo + (uhi - ulo) * 0.5 * (1.0 + tanh((start + li - MG / 2) / 16.0)); 
       v[idx] = vlo + (vhi - vlo) * 0.5 * (1.0 + tanh((j - N / 2) / 16.0));
     }
   }

@@ -4,7 +4,7 @@
 #include <stdlib.h> // needed for malloc and free
 
 void init(double *u, double *v) {
-  int idx;
+//int idx;
 #pragma omp parallel for
   for (int i = 0; i < M; i++) {
     for (int j = 0; j < N; j++) {
