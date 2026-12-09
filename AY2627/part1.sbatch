@@ -2,7 +2,7 @@
 
 # Request resources:
 #SBATCH -N 1		# number of compute nodes.
-#SBATCH -c 4		# number of CPU cores, one per thread, up to 128
+#SBATCH -c 8		# number of CPU cores, one per thread, up to 128
 #SBATCH --mem=1G	# memory required, up to 250G on standard nodes
 #SBATCH --time=0:15:0	# time limit for job (format:  days-hours:minutes:seconds)
 
@@ -17,4 +17,4 @@ module load gcc/14.2
 cc -O2 -fopenmp part1.c -o part1 -lm
 
 # run part2 with 4 threads
-OMP_NUM_THREADS=4 ./part1
+OMP_NUM_THREADS=8 ./part1

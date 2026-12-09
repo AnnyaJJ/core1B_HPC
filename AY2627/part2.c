@@ -1,8 +1,10 @@
-#include "params.h" // model & simulation parameters
+//#include "params.h" // model & simulation parameters
 #include <math.h>   // needed for tanh, used in init function
 #include <mpi.h>    // needed for MPI functions
 #include <stdio.h>  // needed for printing
 #include <stdlib.h> // needed for malloc and free
+
+#include "params.h" // could clash with identifiers inside the MPI headers if they were defined first.
 
 void init(double *u, double *v) {
   int idx;
