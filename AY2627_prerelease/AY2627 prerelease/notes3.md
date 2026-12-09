@@ -35,7 +35,7 @@ Line numbers refer to `part2.c` (MPI version) compared with `serial.c`.
 | version | threads or processes | time (s) | speedup | efficiency | notes |
 |---------|----------------------|----------|---------|------------|-------|
 | serial  | 1                    | 1023.585 | 1       | 1          | wall time 17 min 3.585 s, node, flags, commit |
-| OpenMP  | 4                    | 630      | 1.62    | 0.41       | strong scaling; job 19696550; `sacct` Elapsed 00:10:30, TotalCPU 41:46.230, COMPLETED; `shared` queue, 1 node, 4 cores; `cc -O2 -fopenmp`; `OMP_NUM_THREADS=4`; commit |
+| OpenMP  | 4                    | 630      | 1.62    | 0.41       | strong scaling; job 19696550; `sacct` Elapsed 00:10:30, TotalCPU 41:46.230, 
 | MPI     | p                    | t_p      | p · t₁ / t_p | t₁ / t_p | weak scaling; node, flags, commit |
 
 How the values are computed:
