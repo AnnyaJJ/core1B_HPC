@@ -16,4 +16,22 @@ Line numbers refer to `part1.c` (OpenMP version) compared with `serial.c`.
 
 - `part1.c 100-100`. Motivation: the original had #pragma omp parallel for on the time loop over k. Each time step needs the result of the previous one, so the steps cannot run at the same time; Impact: the pragma was removed so the time loop is sequential and the parallelism stays inside each step
 
+### Running part 1
+
+First run: 4 Threads, code was killed when reaching 15  time marked, could no chechk for speed run and eficiency. 
+
+Second run: 8 Threads. Wall time = 00:13:40 = 820 s
+t1 = 1,342.293 (runned serial time)
+Speed up = t1/tp = 1.636
+Efficiency = Speed up / Procesors = 0.204617835
+
+
+## Notes part 2
+
+Line numbers refer to `part2.c` (MPI version) compared with `serial.c`.
+
+- `part2.c 7-9` Motivation: the original code gave every process the whole grid, with no domain decomposition, so all processes repeated the same work and nothing was gained. A decomposition needs each function to know how many rows it owns, where they start, and the global size.Impact: three file-level variables (MG, rows, start) carry this information, so the function signatures stay unchanged.
+
+
+
 
