@@ -13,3 +13,7 @@ Line numbers refer to `part1.c` (OpenMP version) compared with `serial.c`.
 - `part1.c 70-70`. Motivation: in norm, all threads were accumulating into the same variable nrmx (race condition). Impact: reduction(+:nrmx) gives each thread a private copy and combines them at the end.
 
 - `part1.c 93-93`. Motivation: same as in `step`, `idx` is local to the loop so that it is private. Impact: no performance effect; avoids sharing `idx` between threads.
+
+- `part1.c 100-100`. Motivation: the original had #pragma omp parallel for on the time loop over k. Each time step needs the result of the previous one, so the steps cannot run at the same time; Impact: the pragma was removed so the time loop is sequential and the parallelism stays inside each step
+
+

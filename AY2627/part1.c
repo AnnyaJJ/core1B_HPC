@@ -68,6 +68,7 @@ double norm(const double *x) {
   double nrmx = 0.0;
  // int idx;
 #pragma omp parallel for reduction(+:nrmx) // Reduction ensures each thread has a private copy of nrmx and sums them at the end
+    for (int i = 0; i < M; i++) {
     for (int j = 0; j < N; j++) {
       int idx = i * N + j; // Declare idx inside the loop to make idx private for each thread
       nrmx += (dx * dx) * x[idx] * x[idx];
@@ -97,7 +98,7 @@ int main(int argc, char **argv) {
   // initialize the state
   init(u, v);
 // time-loop
-#pragma omp parallel for
+//#pragma omp parallel for
   for (int k = 0; k < T; k++) {
     // track the time
     t = dt * k;
