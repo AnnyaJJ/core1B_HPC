@@ -8,7 +8,7 @@ void init(double *u, double *v) {
 #pragma omp parallel for
   for (int i = 0; i < M; i++) {
     for (int j = 0; j < N; j++) {
-      idx = i * N + j;
+      int idx = i * N + j; // make idx private for each thread
       u[idx] = ulo + (uhi - ulo) * 0.5 * (1.0 + tanh((i - M / 2) / 16.0));
       v[idx] = vlo + (vhi - vlo) * 0.5 * (1.0 + tanh((j - N / 2) / 16.0));
     }
@@ -18,10 +18,10 @@ void init(double *u, double *v) {
 void dxdt(double *du, double *dv, const double *u, const double *v) {
   double lapu, lapv, _u, _v;
   int up, down, left, right, idx;
-#pragma omp parallel for
+#pragma omp parallel for private(idx, up, down, left, right, lapu, lapv, _u, _v)// make variable declared outside the loop private for each thread
   for (int i = 0; i < M; i++) {
     for (int j = 0; j < N; j++) {
-      idx = i * N + j;
+      int idx = i * N + j;
       if (i == 0) {
         down = i * N + j;
       } else {
@@ -53,11 +53,11 @@ void dxdt(double *du, double *dv, const double *u, const double *v) {
 }
 
 void step(const double *du, const double *dv, double *u, double *v) {
-  int idx;
-#pragma omp parallel for
+ // int idx;
+#pragma omp parallel for // Distributes the iterations of a loop among the threads
   for (int i = 0; i < M; i++) {
     for (int j = 0; j < N; j++) {
-      idx = i * N + j;
+      int idx = i * N + j; // Declare idx inside the loop to make idx private for each thread
       u[idx] += dt * du[idx];
       v[idx] += dt * dv[idx];
     }
@@ -66,11 +66,10 @@ void step(const double *du, const double *dv, double *u, double *v) {
 
 double norm(const double *x) {
   double nrmx = 0.0;
-  int idx;
-#pragma omp parallel for
-  for (int i = 0; i < M; i++) {
+ // int idx;
+#pragma omp parallel for reduction(+:nrmx) // Reduction ensures each thread has a private copy of nrmx and sums them at the end
     for (int j = 0; j < N; j++) {
-      idx = i * N + j;
+      int idx = i * N + j; // Declare idx inside the loop to make idx private for each thread
       nrmx += (dx * dx) * x[idx] * x[idx];
     }
   }
